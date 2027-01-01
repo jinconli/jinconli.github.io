@@ -4,7 +4,7 @@
 
 ## Agent Harness Engineering 开源项目索引
 
-在线页面：[Agent Harness Engineering 开源项目索引](https://jinconli.github.io/agent%20harness%20engineering%20OSS.html)
+在线页面：[Agent Harness Engineering 开源项目索引](https://jinconli.github.io/agent-harness-engineering-OSS.html)
 
 本地图以 [Picrew/awesome-agent-harness](https://github.com/Picrew/awesome-agent-harness) 的项目数据为基础，并结合其他公开资源进行补充、筛选和分类。当前收录 392 条资源，其中 357 个 GitHub 项目、35 篇阅读资料。知识与语义平面部分为额外整理和映射。
 
