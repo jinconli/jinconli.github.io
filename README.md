@@ -2,15 +2,15 @@
 
 个人 GitHub Pages 站点。
 
-## Agent Harness Engineering OSS
+## Agent Harness Engineering 开源项目索引
 
-在线页面：[agent harness engineering OSS](https://jinconli.github.io/agent%20harness%20engineering%20OSS.html)
+在线页面：[Agent Harness Engineering 开源项目索引](https://jinconli.github.io/agent%20harness%20engineering%20OSS.html)
 
 这个页面基于开源项目 [ai-boost/awesome-harness-engineering](https://github.com/ai-boost/awesome-harness-engineering) 制作，并做了一些补充。
 
 - 原项目：README 收录 711 条资源链接，其中 349 个 GitHub 开源项目。
 - 本页面：收录 392 条，其中 357 个 GitHub 开源项目和 35 篇阅读资料。
-- 补充内容：中文简介、K1–K4 知识与语义平面分类、18 个知识与语义类开源项目、ETCLOVG 分层映射、关键词搜索和分类筛选。
+- 补充内容：中文简介、知识与语义平面分类、18 个知识与语义类开源项目、ETCLOVG 分层映射、关键词搜索和分类筛选。
 
 页面主要有三个用途：
 
