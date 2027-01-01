@@ -37,8 +37,9 @@ a{color:var(--purple)}
 .hero-diff{max-width:840px;margin:24px auto 0;padding:16px 20px;background:#fff;border:1px solid var(--line);border-radius:12px;text-align:left}
 .hero-diff b{display:block;font-size:15px;margin-bottom:6px}
 .hero-diff p{margin:0 0 6px;font-size:13px;color:var(--muted)}
-.hero-diff ul{margin:0;padding-left:18px;font-size:13px;color:#34495e;line-height:1.7}
+.hero-diff ul{margin:0 0 8px;padding-left:18px;font-size:13px;color:#34495e;line-height:1.7}
 .hero-diff li::marker{color:var(--purple)}
+.hero-diff .hero-pos{margin:0;font-size:13px;color:#34495e;line-height:1.6}
 .hero-source{max-width:980px;margin:18px auto 0;font-size:12px;color:var(--muted)}
 
 /* panels */
@@ -60,6 +61,12 @@ a{color:var(--purple)}
 
 /* learning paths */
 .paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.quickstart{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.qs{display:flex;flex-direction:column;gap:3px;text-align:left;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;font-family:inherit;color:var(--text)}
+.qs:hover{border-color:#b9c6d3;box-shadow:0 4px 14px rgba(27,39,47,.08)}
+.qs.on{border-color:var(--purple);background:var(--purple-soft);box-shadow:0 0 0 1px var(--purple) inset}
+.qs b{font-size:13.5px}
+.qs span{font-size:12px;color:var(--muted)}
 .path{display:flex;flex-direction:column;gap:6px;align-items:flex-start;text-align:left;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;cursor:pointer;font-family:inherit;color:var(--text)}
 .path:hover{border-color:#b9c6d3;box-shadow:0 4px 14px rgba(27,39,47,.08)}
 .path.on{border-color:var(--purple);background:var(--purple-soft);box-shadow:0 0 0 1px var(--purple) inset}
@@ -156,6 +163,7 @@ code{background:#f1f3f5;padding:1px 5px;border-radius:4px;font-size:11px}
 
 @media(max-width:900px){
   .paths{grid-template-columns:1fr}
+  .quickstart{grid-template-columns:1fr}
   .about-grid{grid-template-columns:1fr}
 }
 @media(max-width:760px){
@@ -216,6 +224,7 @@ code{background:#f1f3f5;padding:1px 5px;border-radius:4px;font-size:11px}
         <li>增加 Knowledge &amp; Semantic Plane（知识与语义平面）；</li>
         <li>提供项目搜索、分类和学习路径。</li>
       </ul>
+      <p class="hero-pos">不只是开源项目清单，而是帮助你理解 Agent 工程架构、发现关键技术、探索开源实现的交互式知识地图。</p>
     </div>
     <p class="hero-source">数据来源：本地图以 <a href="https://github.com/Picrew/awesome-agent-harness" target="_blank" rel="noopener noreferrer">Picrew/awesome-agent-harness</a> 的项目数据为基础，并结合其他公开资源进行补充、筛选和分类。当前收录 392 条资源，其中 357 个 GitHub 项目、35 篇阅读资料。知识与语义平面部分为额外整理和映射。</p>
   </div>
@@ -226,10 +235,13 @@ code{background:#f1f3f5;padding:1px 5px;border-radius:4px;font-size:11px}
   <p class="panel-sub">ETCLOVG 七层描述 Agent Harness 的执行架构；K1–K4 是独立的知识与语义平面，不是顺序层级。点击任意一行可筛选该分类。</p>
   <div class="table-scroll">
     <table class="domain-table">
-      <thead><tr><th>分类</th><th>核心工程能力</th><th>需要回答的问题</th><th>典型技术</th><th style="text-align:right">条目</th></tr></thead>
+      <thead><tr><th>分类</th><th>核心工程能力</th><th>典型研究内容</th></tr></thead>
       <tbody id="domainBody"></tbody>
     </table>
   </div>
+  <h2 class="second">从哪里开始</h2>
+  <p class="panel-sub">按你的目标选一个入口，自动切换到对应的学习路径。</p>
+  <div class="quickstart" id="quickstart"></div>
   <h2 class="second">学习路径</h2>
   <p class="panel-sub">点击任意一条路径，按推荐顺序查看对应分类的项目。</p>
   <div class="paths" id="paths"></div>
@@ -399,7 +411,7 @@ code{background:#f1f3f5;padding:1px 5px;border-radius:4px;font-size:11px}
 <rect x="1156.8" y="858" width="243.2" height="56" rx="8" fill="#FFFFFF" fill-opacity="0.75" stroke="#C0392B" stroke-width="1.2" stroke-dasharray="5,4"/>
 <text x="1278.4" y="882.0" text-anchor="middle" font-size="13" font-weight="600" fill="#34495E">Security guardrails</text>
 <text x="1278.4" y="901.0" text-anchor="middle" font-size="11" fill="#707B7C">IronClaw · Sponsio</text>
-<text x="740.0" y="962" text-anchor="middle" font-size="11" fill="#707B7C">K1–K4 为知识平面职责划分，不意味着必须部署四套独立服务；C 负责当前任务的上下文与记忆召回，K3 负责跨任务复用的领域知识资产。</text>
+<text x="740.0" y="962" text-anchor="middle" font-size="11" fill="#707B7C">K1–K4 为知识平面职责划分，不意味着必须部署四套独立服务；C 负责当前任务的上下文与记忆召回；K1–K4 负责领域知识资产、质量与存储服务。</text>
 <text x="740.0" y="982" text-anchor="middle" font-size="10.5" fill="#95A5A6">基于 awesome-agent-harness 392 条目录（ETCLOVG + Knowledge Infrastructure Extension）重建</text>
 <g id="archHot">
 <rect class="hot" data-layer="O" x="30" y="92" width="1420" height="96" fill="transparent" pointer-events="all"><title>点击筛选：O 可观测性与运维</title></rect>
@@ -451,9 +463,10 @@ code{background:#f1f3f5;padding:1px 5px;border-radius:4px;font-size:11px}
   <h2>数据说明与收录口径</h2>
   <dl class="about-grid">
     <div><dt>数据来源</dt><dd>本地图以 <a href="https://github.com/Picrew/awesome-agent-harness" target="_blank" rel="noopener noreferrer">Picrew/awesome-agent-harness</a> 的项目数据为基础，并结合其他公开资源进行补充、筛选和分类。当前收录 392 条资源，其中 357 个 GitHub 项目、35 篇阅读资料。知识与语义平面部分为额外整理和映射。</dd></div>
-    <div><dt>页面更新时间</dt><dd>2027-01-01</dd></div>
-    <div><dt>项目数据核验基准</dt><dd>2026-10-08（源列表最近核验日期）。</dd></div>
-    <div><dt>论文资料快照</dt><dd>2026-05-08，共 171 条；用于标识「论文快照」条目。</dd></div>
+    <div><dt>页面更新时间</dt><dd>2027-01-01，页面内容或分类逻辑最近修改时间。</dd></div>
+    <div><dt>项目数据核验基准</dt><dd>2026-10-08，项目数据的核验截止日期。</dd></div>
+    <div><dt>论文资料快照</dt><dd>2026-05-08，论文资料集的历史快照日期（共 171 条，用于标识「论文快照」条目）。</dd></div>
+    <div><dt>关于收录规模</dt><dd>项目数量反映当前收录规模，不代表所有项目在最近一次更新时仍处于活跃维护状态。</dd></div>
     <div><dt>去重规则</dt><dd>按 GitHub 仓库地址规范化后去重：去掉末尾斜杠并统一小写，同一仓库只保留一条。</dd></div>
     <div><dt>收录标准</dt><dd>与 Agent Harness Engineering 相关的开源项目或公开阅读资料；项目类条目要求有可访问的公开链接。</dd></div>
     <div><dt>分类依据</dt><dd>按 ETCLOVG 七层与 K1–K4 知识语义平面分类：以项目主要解决的问题归入主分类，次要能力标注为次层。主分类唯一归属；次层标签表示同时涉及的能力，列表按主分类分组，不因次层重复计数。映射依据公开文档和可观察到的机制整理；未标注某能力，不代表项目不具备该能力。</dd></div>
@@ -466,7 +479,8 @@ code{background:#f1f3f5;padding:1px 5px;border-radius:4px;font-size:11px}
 <footer>
   <div class="wrap">
     <p>ETCLOVG：E 执行环境与沙箱 · T 工具接口与协议 · C 上下文与记忆管理 · L 生命周期与编排 · O 可观测性与运维 · V 验证与评估 · G 治理与安全。</p>
-    <p>K1–K4：语义与本体建模 · 知识工程与质量 · 知识管理与服务 · 知识存储与索引。C 负责 Agent 当前任务中的上下文构建、记忆召回与状态管理；K3 负责跨任务、跨会话复用的领域知识资产及其来源、版本、质量和服务。Agent 经验或记忆只有经过语义 Grounding、验证和治理，才适合沉淀为共享知识。</p>
+    <p>K1–K4：语义与本体建模 · 知识工程与质量 · 知识管理与服务 · 知识存储与索引。</p>
+    <p>C（Context &amp; Memory）负责 Agent 当前任务中的上下文构建、记忆召回、状态管理及相关信息更新。K1–K4（Knowledge &amp; Semantic Plane）负责领域语义建模、知识工程、知识质量验证、知识资产治理及知识存储服务。Agent 的任务经历和记忆可以成为知识候选，但需要经过语义 Grounding、来源验证、冲突协调和质量治理，才能沉淀为跨任务、跨 Agent 复用的共享知识。</p>
     <p>「论文快照」表示条目存在于 2026-05-08 的 171 条快照中；虚线边框为阅读资料。点击项目名或「打开链接」跳转原始地址。</p>
   </div>
 </footer>
@@ -487,22 +501,27 @@ const LAYERS = [
   {k:"K4",plane:"knowledge",zh:"知识存储与索引",en:"Knowledge storage & indexing"}
 ];
 const META = {
-  E:{cap:"执行隔离与资源控制",q:"Agent 在哪里执行？",topics:"Sandbox、Container"},
-  T:{cap:"工具发现、协议与调用",q:"Agent 如何使用工具？",topics:"MCP、A2A、Tool Calling"},
-  C:{cap:"上下文构建与记忆管理",q:"Agent 如何获得上下文？",topics:"Context Engineering、Memory"},
-  L:{cap:"Agent Runtime 与任务编排",q:"Agent 如何完成复杂任务？",topics:"Workflow、Multi-Agent"},
-  O:{cap:"运行追踪与监控",q:"Agent 如何被观察？",topics:"Tracing、Monitoring"},
-  V:{cap:"任务结果验证与评估",q:"Agent 如何证明任务完成？",topics:"Benchmark、Evaluation"},
-  G:{cap:"身份、权限与安全策略",q:"Agent 如何受到约束？",topics:"IAM、Policy、Security"},
-  K1:{cap:"领域概念与语义建模",q:"知识的含义如何定义？",topics:"Ontology、Semantic Model"},
-  K2:{cap:"知识抽取与质量验证",q:"知识如何产生和验证？",topics:"KG、Entity Resolution、SHACL"},
-  K3:{cap:"知识治理与服务",q:"知识如何管理和服务？",topics:"Provenance、Versioning、Retrieval"},
-  K4:{cap:"知识存储与索引",q:"知识如何存储和索引？",topics:"Graph DB、Vector DB"}
+  E:{cap:"执行隔离、资源控制",topics:"Sandbox、Container"},
+  T:{cap:"工具发现、协议、调用",topics:"MCP、A2A"},
+  C:{cap:"上下文构建、记忆管理",topics:"Context Engineering、Memory"},
+  L:{cap:"任务控制、生命周期编排",topics:"Runtime、Workflow"},
+  O:{cap:"运行追踪、监控诊断",topics:"Tracing、Monitoring"},
+  V:{cap:"结果验证、质量评估",topics:"Evaluation、Benchmark"},
+  G:{cap:"身份权限、安全治理",topics:"IAM、Policy"},
+  K1:{cap:"领域语义建模",topics:"Ontology、Semantic Model"},
+  K2:{cap:"知识抽取、质量验证",topics:"Knowledge Graph、SHACL"},
+  K3:{cap:"知识治理、服务",topics:"Provenance、Versioning"},
+  K4:{cap:"知识存储、索引",topics:"Graph DB、Vector DB"}
 };
 const PATHS = [
   {id:"runtime",name:"路径 A · Agent Runtime Engineering",audience:"面向 Agent 开发者",goal:"理解 Agent 从执行环境到任务编排的完整运行机制。",outcome:"设计一个具备工具调用、状态管理、执行追踪和验证机制的 Agent。",layers:["E","T","C","L","O","V","G"]},
   {id:"knowledge",name:"路径 B · Agent Knowledge Engineering",audience:"面向知识工程和 RAG 研究者",goal:"理解如何让 Agent 使用结构化、可验证的领域知识。",outcome:"构建具有语义约束、来源追踪和检索能力的知识服务。",layers:["K1","K2","K3","K4","C","V"]},
   {id:"architect",name:"路径 C · Enterprise Agent Architecture",audience:"面向 AI 架构师",goal:"理解企业级 Agent 的完整架构与治理要求。",outcome:"结合具体业务场景，用 ETCLOVG + K1–K4 开展架构设计和技术选型。",layers:["E","T","C","L","O","V","G","K1","K2","K3","K4"]}
+];
+const ENTRIES = [
+  {path:"runtime",title:"我想开发 Agent",sub:"从 E → T → C → L 开始"},
+  {path:"knowledge",title:"我想研究 Agent 知识工程",sub:"从 K1 → K2 → K3 → K4 开始"},
+  {path:"architect",title:"我想设计企业级 Agent",sub:"从 ETCLOVG + K1–K4 整体架构开始"}
 ];
 let selectedLayer = null;
 let activePath = null;
@@ -613,17 +632,26 @@ function renderPaths(){
 function renderDomainTable(){
   const body=document.getElementById("domainBody");
   body.innerHTML=LAYERS.map(l=>{
-    const m=META[l.k]||{cap:"",q:"",topics:""};
-    const cnt=DATA.filter(r=>r.primary_layer===l.k).length;
+    const m=META[l.k]||{cap:"",topics:""};
     const on=selectedLayer===l.k;
     return `<tr class="${on?"on":""}" data-k="${l.k}">
       <td><span class="lcode" style="--c:var(--${l.k})">${l.k}</span> <b>${l.zh}</b></td>
       <td data-label="核心工程能力">${m.cap}</td>
-      <td data-label="需要回答的问题">${m.q}</td>
-      <td data-label="典型技术">${m.topics}</td>
-      <td data-label="条目" class="rcount-cell">${cnt}</td></tr>`;
+      <td data-label="典型研究内容">${m.topics}</td></tr>`;
   }).join("");
   body.querySelectorAll("tr").forEach(tr=>tr.onclick=()=>setLayer(tr.dataset.k,true));
+}
+
+function renderQuickstart(){
+  const el=document.getElementById("quickstart");
+  if(!el) return;
+  el.innerHTML=ENTRIES.map(e=>{
+    const on=activePath && activePath.id===e.path;
+    return `<button class="qs ${on?"on":""}" type="button" data-path="${e.path}"><b>${e.title}</b><span>${e.sub}</span></button>`;
+  }).join("");
+  el.querySelectorAll(".qs").forEach(b=>b.onclick=()=>{
+    const p=PATHS.find(x=>x.id===b.dataset.path); if(p) applyPath(p);
+  });
 }
 
 function renderArchLinks(){
@@ -677,6 +705,8 @@ function cardHtml(r){
 
 function render(){
   renderDomainTable();
+  renderQuickstart();
+  renderPaths();
   const hit=baseFiltered().filter(r=>selectedLayer===null||r.primary_layer===selectedLayer);
   renderPathBar();
   const rc=document.getElementById("rcount");
@@ -690,7 +720,7 @@ function render(){
     if(!items.length) continue;
     const m=META[l.k]||{};
     html+=`<section class="layer" style="--accent:var(--${l.k});--soft:var(--${l.k}-bg);--accent-dark:var(--${l.k}-dark)">
-      <div class="layer-head"><div class="layer-code">${l.k}</div><div><div class="layer-title">${l.zh}</div><div class="layer-sub">${l.en} · ${m.q||""}</div></div>
+      <div class="layer-head"><div class="layer-code">${l.k}</div><div><div class="layer-title">${l.zh}</div><div class="layer-sub">${l.en} · ${m.cap||""}</div></div>
       <div class="layer-count"><b>${items.length}</b> 条</div></div><div class="grid">`;
     for(const r of items) html+=cardHtml(r);
     html+=`</div></section>`;
@@ -740,7 +770,7 @@ document.querySelectorAll(".hot").forEach(el=>{
   });
 });
 
-fillHeroStats(); renderPaths(); renderArchLinks(); renderChips(); render();
+fillHeroStats(); renderPaths(); renderQuickstart(); renderArchLinks(); renderChips(); render();
 
 </script>
 </body>
